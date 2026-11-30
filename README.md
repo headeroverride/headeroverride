@@ -1,12 +1,44 @@
 # Header Override
 
-Header Override is a small browser extension for overriding request headers, response headers, request cookies, and response cookies with configurable local rules.
+Header Override is an open-source extension for Chrome, Firefox, and Edge that lets you modify HTTP request and response headers and cookies. Scope a rule to one website with a URL filter, or switch between local profiles for development and QA. You can import and export selected profiles as JSON.
 
-- Chrome Web Store: https://chromewebstore.google.com/detail/gkobmjeklkiepibofnghbkcjiphjacfm
-- Microsoft Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/albhpnnccbkfkloddpaecdmhpnmnldhn
-- Firefox Add-ons: https://addons.mozilla.org/en-US/firefox/addon/headeroverride
+[Install for Chrome](https://chromewebstore.google.com/detail/gkobmjeklkiepibofnghbkcjiphjacfm) · [Install for Firefox](https://addons.mozilla.org/en-US/firefox/addon/headeroverride) · [Install for Edge](https://microsoftedge.microsoft.com/addons/detail/albhpnnccbkfkloddpaecdmhpnmnldhn) · [Website](https://headeroverride.com/)
 
-- Website: https://headeroverride.com
+## How do I change the user agent for one website?
+
+Give requests to your test site a recognizable `User-Agent` value so you can find them in your server logs.
+
+1. Open Header Override, select **Headers**, and click **+** beside **Request**.
+2. Enter `User-Agent` in **Header** and `QA-Browser/1.0` in **Value**. Keep the operation set to **=** (Set).
+3. Open the rule’s URL filter, choose **URL pattern**, enter `|https://example.com/*`, and click **Save**. Replace `example.com` with the exact host you want to test.
+4. Enable the rule and the extension. Open the browser’s developer tools, select **Network**, and reload the site. Select the page request and look for `User-Agent: QA-Browser/1.0` under **Request Headers**.
+
+Switch off the rule and reload to send the browser’s default user agent again.
+
+![Header Override showing a User-Agent request header set to QA-Browser/1.0 with a URL pattern scoped to example.com](docs/request-header-rule.png)
+
+## Guides
+
+- [Change the user agent in Chrome, Firefox, or Edge](https://headeroverride.com/guides/change-user-agent)
+- [Modify request headers for one website](https://headeroverride.com/guides/modify-request-headers)
+- [Modify response headers](https://headeroverride.com/guides/modify-response-headers)
+- [Set a cookie and verify its value](https://headeroverride.com/guides/modify-cookies)
+- [Switch between development and QA header profiles](https://headeroverride.com/guides/debug-with-header-profiles)
+
+## Where are my rules stored?
+
+Header Override saves rules and profiles in your browser’s local extension storage. When a request matches a rule, the destination receives the request headers or cookies you configured. The extension has no analytics and sends no rules or browsing activity to the developer. [Privacy policy](https://headeroverride.com/privacy)
+
+## Can I use Header Override as a ModHeader alternative?
+
+Yes. If you use ModHeader to change request headers, response headers, or cookies on specific URLs, Header Override supports those tasks in Chrome, Firefox, and Edge. [Compare Header Override with ModHeader](https://headeroverride.com/modheader-alternative)
+
+## Rule options
+
+- **Headers** lets you modify request and response headers separately.
+- **Cookies** lets you configure outgoing `Cookie` headers and incoming `Set-Cookie` headers.
+- **URL filter** scopes a rule to any website, a URL pattern with wildcards, or a regular expression using RE2 syntax.
+- **Comment** adds an optional note to a rule.
 
 ## Repository layout
 
@@ -19,7 +51,7 @@ extension/      Browser extension manifests, icons, and modular source
 tests/unit/     Fast tests for pure model and state modules
 tests/e2e/      Playwright browser-extension tests
 assets/         Store and product assets
-docs/           Publishing notes and privacy policy source
+docs/           README screenshot and privacy policy
 scripts/        Release packaging and screenshot helpers
 dist/           Ignored local release packages
 ```
@@ -35,18 +67,6 @@ The public website is maintained in a separate repository so this repository can
 5. Select the `extension/` folder.
 
 The generated `extension/build/` directory contains browser-compatible bundles and is intentionally ignored by Git. Edit files under `extension/src/`, then rebuild.
-
-## Use
-
-Open the extension popup, choose a tab, and add a rule:
-
-- **Request Headers** and **Response Headers** override HTTP headers for matching URL filters.
-- **Request Cookies** overrides outgoing `Cookie` headers.
-- **Response Cookies** overrides response `Set-Cookie` headers.
-- **URL filter** is used for header and cookie rules. Choose all websites, a URL pattern with declarative request-rule wildcards (`|http*` matches HTTP and HTTPS requests), or a regular expression using RE2 syntax.
-- **Comment** is an optional note for labeling or documenting a rule.
-
-Rules are saved automatically and synced into the browser's dynamic request rules.
 
 ## Development
 
