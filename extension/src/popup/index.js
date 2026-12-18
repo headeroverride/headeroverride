@@ -115,6 +115,12 @@ const savePopupNow = createQueuedStorageWriter(
 init();
 
 async function init() {
+  const today = new Date();
+  if (today >= new Date(2026, 11, 18) && today < new Date(2027, 0, 8)) {
+    document.querySelector(".brand img").src = "../icons/popup-santa.png";
+    document.querySelector(".holiday-link").hidden = false;
+  }
+
   const [stored] = await Promise.all([
     readStorage([STORAGE_KEY, POPUP_STATE_KEY]),
     refreshHostAccess(false)

@@ -141,9 +141,20 @@ select {
   text-decoration: underline;
 }
 
+.holiday-link:focus-visible,
 .about-link:focus-visible {
   outline: 2px solid var(--accent-dark);
   outline-offset: 3px;
+}
+
+.holiday-link:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 3px;
+}
+
+.holiday-link:not([hidden]) + .about-link {
+  display: none;
 }
 
 .toolbar {
@@ -211,6 +222,12 @@ select {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
+}
+
+.brand img[src$="/popup-santa.png"] {
+  /* The teal tile occupies 71% of the holiday artwork. Align it with the regular icon. */
+  transform-origin: bottom left;
+  transform: translate(-2px, 0.5px) scale(1.41);
 }
 
 .master-toggle {
